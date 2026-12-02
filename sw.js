@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hayati-lite-v2';
+const CACHE_NAME = 'hayati-lite-v3';
 const urlsToCache = [
   '/OneLife/',
   '/OneLife/index.html',
@@ -22,8 +22,20 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+// Network-first: always try to get the newest version, fall back to cache when offline
 self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+
   event.respondWith(
-    caches.match(event.request).then(r => r || fetch(event.request))
+    fetch(req)
+      .then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req).then((r) => r || caches.match('/OneLife/index.html')))
   );
 });
