@@ -283,71 +283,102 @@ body {
 .delete-btn { background: transparent; border: none; color: var(--danger); cursor: pointer; padding: 5px; font-size: 1rem; }
 
 /* ===== الحصالة ===== */
+.goals-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+.gs-box {
+  background: linear-gradient(135deg, var(--purple), #8a6bc4);
+  color: #fff; border-radius: 14px; padding: 14px 8px; text-align: center;
+}
+.gs-box .gs-val { font-family: 'Reem Kufi', serif; font-size: 1.15rem; font-weight: 700; word-break: break-word; }
+.gs-box .gs-label { font-size: 0.78rem; opacity: 0.9; margin-top: 2px; }
+
+.goal-preview {
+  background: var(--bg-secondary); border: 1px dashed var(--purple); color: var(--text-secondary);
+  border-radius: 10px; padding: 10px 14px; margin-bottom: 15px; font-size: 0.9rem; line-height: 1.7;
+}
+.goal-preview strong { color: var(--purple); }
+
 .goal-card {
-  background: var(--bg-secondary);
-  border-radius: 15px;
-  padding: 20px;
-  margin-bottom: 15px;
-  border-right: 5px solid var(--purple);
-  box-shadow: 0 2px 8px var(--shadow);
+  background: var(--bg-secondary); border-radius: 16px; padding: 18px; margin-bottom: 16px;
+  border: 1px solid var(--border); border-right: 5px solid var(--purple); box-shadow: 0 2px 8px var(--shadow);
 }
+.goal-card.done { border-right-color: var(--success); }
+.goal-card.expired { border-right-color: var(--danger); }
 
-.goal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 15px;
-}
+.goal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+.goal-title-wrap { flex: 1; min-width: 0; }
+.goal-name { font-family: 'Reem Kufi', serif; font-size: 1.4rem; color: var(--purple); word-break: break-word; }
+.goal-icons { display: flex; gap: 2px; flex-shrink: 0; }
+.goal-icons .delete-btn { font-size: 1.1rem; }
 
-.goal-name { font-family: 'Reem Kufi', serif; font-size: 1.4rem; color: var(--purple); }
-.goal-stats { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 12px; font-size: 0.9rem; }
-.goal-stat { background: var(--bg-card); padding: 8px 14px; border-radius: 8px; color: var(--text-secondary); }
-.goal-stat strong { color: var(--text-primary); }
+.goal-badge { display: inline-block; margin-top: 6px; padding: 3px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; }
+.goal-badge.ok { background: rgba(45, 122, 79, 0.15); color: var(--success); }
+.goal-badge.late { background: rgba(201, 169, 97, 0.2); color: var(--gold); }
+.goal-badge.expired { background: rgba(166, 58, 58, 0.15); color: var(--danger); }
+.goal-badge.done { background: var(--success); color: #fff; }
+.goal-badge.soon { background: rgba(107, 78, 158, 0.15); color: var(--purple); }
+
+.goal-note-text { color: var(--text-secondary); margin-bottom: 12px; font-size: 0.9rem; }
+
+.goal-block-title { font-size: 0.8rem; color: var(--text-secondary); font-weight: 700; margin: 14px 0 6px; }
+.goal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.goal-cell { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 6px; text-align: center; }
+.goal-cell .gc-label { font-size: 0.75rem; color: var(--text-secondary); }
+.goal-cell .gc-val { font-weight: 700; font-size: 0.95rem; margin-top: 2px; word-break: break-word; }
+.goal-cell .gc-sub { font-size: 0.72rem; color: var(--text-secondary); margin-top: 2px; }
+
+.goal-bars { margin-top: 14px; }
+.bar-row { margin-bottom: 10px; }
+.bar-label { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 4px; }
+.bar-label strong { color: var(--text-primary); }
 
 .progress-bar-bg {
-  width: 100%;
-  height: 14px;
-  background: var(--bg-card);
-  border-radius: 7px;
-  overflow: hidden;
-  border: 1px solid var(--border);
+  width: 100%; height: 14px; background: var(--bg-card); border-radius: 7px; overflow: hidden; border: 1px solid var(--border);
 }
+.progress-bar-bg.thin { height: 8px; border-radius: 4px; }
+.progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--gold)); border-radius: 7px; transition: width 0.6s ease; }
+.progress-bar-fill.time { background: var(--border); }
+.progress-bar-fill.time.over { background: var(--danger); }
 
-.progress-bar-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--purple), var(--gold));
-  border-radius: 7px;
-  transition: width 0.6s ease;
+.goal-need {
+  background: rgba(107, 78, 158, 0.08); border: 1px solid var(--purple); border-radius: 10px;
+  padding: 10px 14px; margin-top: 12px; font-size: 0.9rem; line-height: 1.9;
 }
-
-.progress-text { display: flex; justify-content: space-between; font-size: 0.85rem; margin-top: 6px; color: var(--text-secondary); }
+.goal-need strong { color: var(--purple); }
 
 .goal-completed {
-  background: linear-gradient(135deg, var(--success), #3fa870);
-  color: white;
-  padding: 12px;
-  border-radius: 10px;
-  text-align: center;
-  font-weight: 700;
-  margin-bottom: 15px;
-  display: none;
+  background: linear-gradient(135deg, var(--success), #3fa870); color: white; padding: 12px;
+  border-radius: 10px; text-align: center; font-weight: 700; margin-top: 12px;
 }
 
-.goal-completed.show { display: block; }
+.deposit-input-row { display: flex; gap: 10px; margin-top: 14px; }
+.deposit-input-row .form-control { flex: 1; min-width: 0; }
 
-.deposit-input-row { display: flex; gap: 10px; margin-top: 15px; }
-.deposit-input-row .form-control { flex: 1; }
-
-.deposit-history { margin-top: 12px; max-height: 150px; overflow-y: auto; }
-
+.deposit-history { margin-top: 14px; }
+.deposit-history summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--text-secondary); padding: 4px 0; }
+.deposit-list { max-height: 220px; overflow-y: auto; margin-top: 8px; }
 .deposit-item {
-  background: var(--bg-card);
-  padding: 8px 12px;
-  border-radius: 6px;
-  margin-bottom: 5px;
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.85rem;
+  background: var(--bg-card); padding: 8px 12px; border-radius: 8px; margin-bottom: 6px;
+  display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem;
+}
+.deposit-item .di-amount { font-weight: 700; color: var(--success); }
+.deposit-item .di-date { color: var(--text-secondary); font-size: 0.78rem; }
+
+.goal-edit { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.goal-edit-title { font-weight: 700; color: var(--purple); margin-bottom: 10px; }
+.goal-quick { display: flex; gap: 8px; flex-wrap: wrap; margin: -4px 0 12px; }
+.chip {
+  background: var(--bg-secondary); border: 1px solid var(--purple); color: var(--purple); border-radius: 20px;
+  padding: 5px 12px; font-family: 'Cairo', sans-serif; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+}
+.goal-edit-actions { display: flex; gap: 10px; }
+.goal-edit-actions .btn { flex: 1; }
+.btn-ghost { background: var(--bg-secondary); color: var(--text-secondary); border: 1px solid var(--border); }
+
+@media (max-width: 480px) {
+  .goal-grid, .goals-summary { gap: 6px; }
+  .goal-cell .gc-val { font-size: 0.85rem; }
+  .gs-box .gs-val { font-size: 1rem; }
+  .goal-card { padding: 14px; }
 }
 
 /* ===== عام ===== */
@@ -502,10 +533,15 @@ body {
             <input type="number" class="form-control" id="goalTarget" step="0.01" required>
           </div>
           <div class="form-group">
-            <label>عدد الأيام</label>
+            <label>المدة (بالأيام)</label>
             <input type="number" class="form-control" id="goalDays" min="1" required placeholder="مثال: 30">
           </div>
         </div>
+        <div class="form-group">
+          <label>تاريخ البداية</label>
+          <input type="date" class="form-control" id="goalStart" required>
+        </div>
+        <div class="goal-preview" id="goalPreview">📅 حدد المدة باش يبان لك تاريخ النهاية</div>
         <div class="form-group">
           <label>ملاحظة (اختياري)</label>
           <input type="text" class="form-control" id="goalNote">
@@ -516,6 +552,7 @@ body {
 
     <div class="card">
       <h2 class="card-title">📋 أهدافي</h2>
+      <div id="goalsSummary"></div>
       <div id="goalsList"></div>
     </div>
   </div>
@@ -741,6 +778,43 @@ function renderSavings() {
 
 // ============ Goals ============
 let goals = JSON.parse(localStorage.getItem('goals') || '[]');
+let editingGoalId = null;
+
+const G_MONTHS = ['جانفي','فيفري','مارس','أفريل','ماي','جوان','جويلية','أوت','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+function gDateStr(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function gParse(s) {
+  const p = String(s).split('-').map(Number);
+  return new Date(p[0], p[1] - 1, p[2]);
+}
+function gDiff(a, b) { return Math.round((gParse(b) - gParse(a)) / 86400000); }
+function gAdd(s, n) { const d = gParse(s); d.setDate(d.getDate() + n); return gDateStr(d); }
+function gFmt(s) { const d = gParse(s); return d.getDate() + ' ' + G_MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+function gMoney(n) { return Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' دج'; }
+function gEsc(t) {
+  return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function saveGoals() { localStorage.setItem('goals', JSON.stringify(goals)); }
+
+function setGoalFormDefaults() {
+  document.getElementById('goalStart').value = gDateStr(new Date());
+  updateGoalPreview();
+}
+
+function updateGoalPreview() {
+  const start = document.getElementById('goalStart').value;
+  const days = parseInt(document.getElementById('goalDays').value);
+  const box = document.getElementById('goalPreview');
+  if (!start || !days || days < 1) {
+    box.innerHTML = '📅 حدد المدة باش يبان لك تاريخ النهاية';
+    return;
+  }
+  box.innerHTML = '📅 تبدأ: <strong>' + gFmt(start) + '</strong><br>🏁 تنتهي: <strong>' + gFmt(gAdd(start, days)) + '</strong> (بعد ' + days + ' يوم)';
+}
+
+['goalStart', 'goalDays'].forEach(id => document.getElementById(id).addEventListener('input', updateGoalPreview));
 
 document.getElementById('goalForm').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -748,22 +822,22 @@ document.getElementById('goalForm').addEventListener('submit', (e) => {
   const target = parseFloat(document.getElementById('goalTarget').value);
   const days = parseInt(document.getElementById('goalDays').value);
   const note = document.getElementById('goalNote').value;
+  const startDate = document.getElementById('goalStart').value || gDateStr(new Date());
 
-  const startDate = new Date();
-  const endDate = new Date();
-  endDate.setDate(endDate.getDate() + days);
+  if (!name || !target || target <= 0 || !days || days < 1) { alert('تأكد من المعلومات'); return; }
 
   goals.push({
     id: Date.now(),
     name, target, days, note,
-    startDate: startDate.toISOString().split('T')[0],
-    endDate: endDate.toISOString().split('T')[0],
+    startDate: startDate,
+    endDate: gAdd(startDate, days),
     deposits: []
   });
 
-  localStorage.setItem('goals', JSON.stringify(goals));
+  saveGoals();
   renderGoals();
   e.target.reset();
+  setGoalFormDefaults();
 });
 
 function depositToGoal(goalId) {
@@ -772,8 +846,8 @@ function depositToGoal(goalId) {
   if (!amount || amount <= 0) { alert('أدخل مبلغ صحيح'); return; }
 
   const goal = goals.find(g => g.id === goalId);
-  goal.deposits.unshift({ id: Date.now(), amount, date: new Date().toISOString().split('T')[0] });
-  localStorage.setItem('goals', JSON.stringify(goals));
+  goal.deposits.unshift({ id: Date.now(), amount, date: gDateStr(new Date()) });
+  saveGoals();
   renderGoals();
 }
 
@@ -781,7 +855,7 @@ function deleteGoalDeposit(goalId, depositId) {
   if (confirm('حذف الإيداع؟')) {
     const goal = goals.find(g => g.id === goalId);
     goal.deposits = goal.deposits.filter(d => d.id !== depositId);
-    localStorage.setItem('goals', JSON.stringify(goals));
+    saveGoals();
     renderGoals();
   }
 }
@@ -789,75 +863,193 @@ function deleteGoalDeposit(goalId, depositId) {
 function deleteGoal(goalId) {
   if (confirm('حذف الهدف بالكامل؟')) {
     goals = goals.filter(g => g.id !== goalId);
-    localStorage.setItem('goals', JSON.stringify(goals));
+    if (editingGoalId === goalId) editingGoalId = null;
+    saveGoals();
     renderGoals();
   }
 }
 
+function toggleGoalEdit(goalId) {
+  editingGoalId = (editingGoalId === goalId) ? null : goalId;
+  renderGoals();
+}
+
+function goalQuickDays(goalId, n) {
+  const input = document.getElementById('e-end-' + goalId);
+  const g = goals.find(x => x.id === goalId);
+  input.value = gAdd(input.value || g.endDate, n);
+}
+
+function saveGoalEdit(goalId) {
+  const g = goals.find(x => x.id === goalId);
+  const name = document.getElementById('e-name-' + goalId).value.trim();
+  const target = parseFloat(document.getElementById('e-target-' + goalId).value);
+  const start = document.getElementById('e-start-' + goalId).value;
+  const end = document.getElementById('e-end-' + goalId).value;
+  const note = document.getElementById('e-note-' + goalId).value;
+
+  if (!name || !target || target <= 0 || !start || !end) { alert('تأكد من المعلومات'); return; }
+  if (gDiff(start, end) < 1) { alert('تاريخ النهاية لازم يكون بعد تاريخ البداية'); return; }
+
+  g.name = name; g.target = target; g.note = note;
+  g.startDate = start; g.endDate = end; g.days = gDiff(start, end);
+  editingGoalId = null;
+  saveGoals();
+  renderGoals();
+}
+
 function renderGoals() {
   const list = document.getElementById('goalsList');
+  const sumEl = document.getElementById('goalsSummary');
+
   if (goals.length === 0) {
+    sumEl.innerHTML = '';
     list.innerHTML = '<div class="empty-state">🎯 لا توجد أهداف بعد<br>أنشئ أول هدف ادخار!</div>';
     return;
   }
 
-  list.innerHTML = goals.map(g => {
-    const current = g.deposits.reduce((sum, d) => sum + d.amount, 0);
-    const percent = Math.min((current / g.target) * 100, 100);
+  const today = gDateStr(new Date());
+  let totalSaved = 0, totalTarget = 0, doneCount = 0;
+
+  const rows = goals.map(g => {
+    const start = g.startDate || today;
+    const end = g.endDate || gAdd(start, g.days || 1);
+    let totalDays = gDiff(start, end);
+    if (totalDays < 1) totalDays = g.days || 1;
+    const current = (g.deposits || []).reduce((sum, d) => sum + d.amount, 0);
+    const moneyPct = Math.min((current / g.target) * 100, 100);
     const remaining = Math.max(g.target - current, 0);
-    const today = new Date();
-    const end = new Date(g.endDate);
-    const daysLeft = Math.max(Math.ceil((end - today) / (1000 * 60 * 60 * 24)), 0);
-    const dailyNeed = daysLeft > 0 ? (remaining / daysLeft) : remaining;
+    const untilStart = gDiff(today, start);
+    const elapsed = Math.min(Math.max(gDiff(start, today), 0), totalDays);
+    const timePct = (elapsed / totalDays) * 100;
+    const daysLeft = Math.max(gDiff(today, end), 0);
     const completed = current >= g.target;
+    const expired = !completed && gDiff(today, end) <= 0;
+    totalSaved += current; totalTarget += g.target; if (completed) doneCount++;
+    return { g, start, end, totalDays, current, moneyPct, remaining, untilStart, elapsed, timePct, daysLeft, completed, expired };
+  });
+
+  sumEl.innerHTML = `
+    <div class="goals-summary">
+      <div class="gs-box"><div class="gs-val">${doneCount} / ${goals.length}</div><div class="gs-label">أهداف مكتملة</div></div>
+      <div class="gs-box"><div class="gs-val">${gMoney(totalSaved)}</div><div class="gs-label">إجمالي المدخر</div></div>
+      <div class="gs-box"><div class="gs-val">${gMoney(totalTarget)}</div><div class="gs-label">إجمالي الأهداف</div></div>
+    </div>`;
+
+  rows.sort((a, b) => (a.completed ? 1 : 0) - (b.completed ? 1 : 0));
+
+  list.innerHTML = rows.map(r => {
+    const g = r.g;
+    let badge, cls = '';
+    if (r.completed) { badge = '<span class="goal-badge done">🎉 تم تحقيق الهدف</span>'; cls = 'done'; }
+    else if (r.expired) { badge = '<span class="goal-badge expired">⛔ انتهت المدة</span>'; cls = 'expired'; }
+    else if (r.untilStart > 0) { badge = '<span class="goal-badge soon">🕒 يبدأ بعد ' + r.untilStart + ' يوم</span>'; }
+    else if (r.moneyPct >= r.timePct) { badge = '<span class="goal-badge ok">✅ ماشي في الوقت</span>'; }
+    else { badge = '<span class="goal-badge late">⚠️ متأخر عن الخطة</span>'; }
+
+    const startSub = r.untilStart > 0 ? 'بعد ' + r.untilStart + ' يوم' : (r.elapsed === 0 ? 'اليوم' : 'مرّ ' + r.elapsed + ' يوم');
+    const endSub = r.completed ? '—' : (r.expired ? 'انتهت' : 'باقي ' + r.daysLeft + ' يوم');
+
+    const expectedNow = g.target * (r.timePct / 100);
+    const dailyNeed = r.daysLeft > 0 ? r.remaining / r.daysLeft : r.remaining;
+    const weeklyNeed = r.daysLeft > 0 ? r.remaining / Math.max(r.daysLeft / 7, 1) : r.remaining;
+
+    const editPanel = editingGoalId === g.id ? `
+      <div class="goal-edit">
+        <div class="goal-edit-title">✏️ تعديل الهدف</div>
+        <div class="form-group"><label>اسم الهدف</label>
+          <input type="text" class="form-control" id="e-name-${g.id}" value="${gEsc(g.name)}"></div>
+        <div class="form-group"><label>المبلغ المطلوب (دج)</label>
+          <input type="number" class="form-control" id="e-target-${g.id}" step="0.01" value="${g.target}"></div>
+        <div class="form-row">
+          <div class="form-group"><label>تاريخ البداية</label>
+            <input type="date" class="form-control" id="e-start-${g.id}" value="${r.start}"></div>
+          <div class="form-group"><label>تاريخ النهاية</label>
+            <input type="date" class="form-control" id="e-end-${g.id}" value="${r.end}"></div>
+        </div>
+        <div class="goal-quick">
+          <button type="button" class="chip" onclick="goalQuickDays(${g.id}, 7)">+7 أيام</button>
+          <button type="button" class="chip" onclick="goalQuickDays(${g.id}, 30)">+30 يوم</button>
+          <button type="button" class="chip" onclick="goalQuickDays(${g.id}, -7)">-7 أيام</button>
+        </div>
+        <div class="form-group"><label>ملاحظة</label>
+          <input type="text" class="form-control" id="e-note-${g.id}" value="${gEsc(g.note || '')}"></div>
+        <div class="goal-edit-actions">
+          <button type="button" class="btn btn-purple" onclick="saveGoalEdit(${g.id})">💾 حفظ</button>
+          <button type="button" class="btn btn-ghost" onclick="toggleGoalEdit(${g.id})">إلغاء</button>
+        </div>
+      </div>` : '';
+
+    const deposits = g.deposits || [];
+    const depositsHtml = deposits.length > 0 ? `
+      <details class="deposit-history">
+        <summary>📝 سجل الإيداعات (${deposits.length})</summary>
+        <div class="deposit-list">
+          ${deposits.map(d => `
+            <div class="deposit-item">
+              <span><span class="di-amount">+${gMoney(d.amount)}</span> <span class="di-date">• ${gFmt(d.date)}</span></span>
+              <button class="delete-btn" style="font-size: 0.8rem;" onclick="deleteGoalDeposit(${g.id}, ${d.id})">🗑️</button>
+            </div>`).join('')}
+        </div>
+      </details>` : '';
 
     return `
-      <div class="goal-card">
+      <div class="goal-card ${cls}">
         <div class="goal-header">
-          <div class="goal-name">🎯 ${g.name}</div>
-          <button class="delete-btn" onclick="deleteGoal(${g.id})">🗑️</button>
-        </div>
-        ${g.note ? `<div style="color: var(--text-secondary); margin-bottom: 10px; font-size: 0.9rem;">${g.note}</div>` : ''}
-        <div class="goal-completed ${completed ? 'show' : ''}">🎉 تم تحقيق الهدف! مبروك</div>
-        <div class="goal-stats">
-          <div class="goal-stat">الهدف: <strong>${g.target.toFixed(2)} دج</strong></div>
-          <div class="goal-stat">المدخر: <strong style="color: var(--purple);">${current.toFixed(2)} دج</strong></div>
-          <div class="goal-stat">المتبقي: <strong style="color: var(--danger);">${remaining.toFixed(2)} دج</strong></div>
-        </div>
-        <div style="margin-bottom: 15px;">
-          <div class="progress-bar-bg">
-            <div class="progress-bar-fill" style="width: ${percent}%"></div>
+          <div class="goal-title-wrap">
+            <div class="goal-name">🎯 ${gEsc(g.name)}</div>
+            ${badge}
           </div>
-          <div class="progress-text">
-            <span>${percent.toFixed(0)}% مكتمل</span>
-            <span>⏳ ${daysLeft} يوم متبقي</span>
+          <div class="goal-icons">
+            <button class="delete-btn" onclick="toggleGoalEdit(${g.id})" title="تعديل">✏️</button>
+            <button class="delete-btn" onclick="deleteGoal(${g.id})" title="حذف">🗑️</button>
           </div>
         </div>
-        ${!completed ? `
-          <div class="goal-stat" style="margin-bottom: 10px;">
-            💡 تحتاج ادخار <strong style="color: var(--accent);">${dailyNeed.toFixed(2)} دج</strong> يومياً
+        ${g.note ? `<div class="goal-note-text">${gEsc(g.note)}</div>` : ''}
+        ${editPanel}
+
+        <div class="goal-block-title">⏱️ المدة</div>
+        <div class="goal-grid">
+          <div class="goal-cell"><div class="gc-label">البداية</div><div class="gc-val">${gFmt(r.start)}</div><div class="gc-sub">${startSub}</div></div>
+          <div class="goal-cell"><div class="gc-label">النهاية</div><div class="gc-val">${gFmt(r.end)}</div><div class="gc-sub">${endSub}</div></div>
+          <div class="goal-cell"><div class="gc-label">المدة الكاملة</div><div class="gc-val">${r.totalDays} يوم</div><div class="gc-sub">&nbsp;</div></div>
+        </div>
+
+        <div class="goal-block-title">💰 المبلغ</div>
+        <div class="goal-grid">
+          <div class="goal-cell"><div class="gc-label">الهدف</div><div class="gc-val">${gMoney(g.target)}</div></div>
+          <div class="goal-cell"><div class="gc-label">المدخر</div><div class="gc-val" style="color: var(--purple);">${gMoney(r.current)}</div></div>
+          <div class="goal-cell"><div class="gc-label">المتبقي</div><div class="gc-val" style="color: var(--danger);">${gMoney(r.remaining)}</div></div>
+        </div>
+
+        <div class="goal-bars">
+          <div class="bar-row">
+            <div class="bar-label"><span>💰 المبلغ المدخر</span><strong>${r.moneyPct.toFixed(0)}%</strong></div>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: ${r.moneyPct}%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>⏳ الوقت المستهلك</span><strong>${r.timePct.toFixed(0)}%</strong></div>
+            <div class="progress-bar-bg thin"><div class="progress-bar-fill time ${r.expired ? 'over' : ''}" style="width: ${r.timePct}%"></div></div>
+          </div>
+        </div>
+
+        ${r.completed ? `<div class="goal-completed">🎉 تم تحقيق الهدف! مبروك</div>` : `
+          <div class="goal-need">
+            💡 تحتاج ادخار <strong>${gMoney(dailyNeed)}</strong> يومياً
+            ${r.daysLeft > 7 ? `<br>📆 أو <strong>${gMoney(weeklyNeed)}</strong> أسبوعياً` : ''}
+            ${r.untilStart <= 0 && r.elapsed > 0 ? `<br>📍 المفروض يكون عندك لحد اليوم: <strong>${gMoney(expectedNow)}</strong>` : ''}
           </div>
           <div class="deposit-input-row">
-            <input type="number" class="form-control" id="deposit-${g.id}" step="0.01" placeholder="أدخل المبلغ">
+            <input type="number" class="form-control" id="deposit-${g.id}" step="0.01" placeholder="أدخل المبلغ" onkeydown="if(event.key==='Enter'){depositToGoal(${g.id})}">
             <button class="btn btn-purple" style="width: auto; padding: 12px 20px;" onclick="depositToGoal(${g.id})">💰 إيداع</button>
-          </div>
-        ` : ''}
-        ${g.deposits.length > 0 ? `
-          <div class="deposit-history">
-            <div style="font-weight: 600; margin-bottom: 8px; color: var(--text-secondary); font-size: 0.9rem;">📝 سجل الإيداعات:</div>
-            ${g.deposits.slice(0, 5).map(d => `
-              <div class="deposit-item">
-                <span>💰 ${d.amount.toFixed(2)} دج • ${d.date}</span>
-                <button class="delete-btn" style="font-size: 0.8rem;" onclick="deleteGoalDeposit(${g.id}, ${d.id})">🗑️</button>
-              </div>
-            `).join('')}
-            ${g.deposits.length > 5 ? `<div style="font-size: 0.8rem; color: var(--text-secondary); text-align: center;">+${g.deposits.length - 5} إيداع آخر</div>` : ''}
-          </div>
-        ` : ''}
+          </div>`}
+        ${depositsHtml}
       </div>
     `;
   }).join('');
 }
+
+setGoalFormDefaults();
 
 // ============ Initialize ============
 document.addEventListener('DOMContentLoaded', () => {
